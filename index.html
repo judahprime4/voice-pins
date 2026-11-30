@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1">
+<title>Voice Pins</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body><div id="vp"><div id="stage">
+ <div class="side" style="left:146px;top:170px;height:30px"></div><div class="side" style="left:146px;top:222px;height:58px"></div><div class="side" style="left:146px;top:292px;height:58px"></div><div class="side" style="left:570px;top:250px;height:92px"></div>
+ <div id="device"><div id="screen">
+  <svg><defs><pattern id="d" width="62" height="62" patternUnits="userSpaceOnUse" fill="none" class="doodle" stroke-width="1.3" stroke-linecap="round"><path d="M8 14q6-8 12 0t12 0M44 8v10M39 13h10M12 44a6 6 0 1 0 .1 0M36 50l8-12 8 12z"/></pattern></defs><rect width="100%" height="100%" fill="url(#d)"/></svg>
+ </div></div>
+ <div id="clip">
+  <div id="chat">
+   <div class="msg" style="left:171px;top:162px;width:262px"><em class="c2">Sophie</em>Morning team. Launch week is here 🚀<small>20:38</small></div>
+   <div class="msg out" style="right:171px;top:246px">Clara, can you walk us through it?<small>20:40 ✓✓</small></div>
+   <div class="msg" style="left:171px;top:296px;width:276px"><em>Clara</em>Easier to say it. One voice note coming.<small>20:41</small></div>
+   <div class="msg" id="voice"><em>Clara</em><div id="play"></div><span class="dur">0:48</span><span class="at">20:41</span></div>
+   <canvas id="bubblewave" width="1" height="1"></canvas>
+   <div id="tags"></div>
+   <div class="msg" id="ethan" style="left:171px;top:558px;width:268px"><em class="c3">Ethan</em>I only need the part about the deadline<small>20:43</small></div>
+   <div class="msg out" style="right:171px;top:642px">Same here 👀<small>20:43 ✓✓</small></div>
+   <div id="tail">
+    <div id="answer" class="msg" style="width:236px"><em class="c2">Sophie</em><span><i></i><i></i><i></i></span><small>20:44</small></div>
+   </div>
+  </div>
+ </div>
+ <div id="veil"></div>
+ <div id="top">
+  <div class="status"><b>20:43</b><span id="island"></span>
+   <span class="icons" aria-hidden="true">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 0C11.8 0 14.8 1.3 17 3.4L15.4 5C13.6 3.3 11.2 2.3 8.5 2.3S3.4 3.3 1.600 5L0 3.4C2.2 1.3 5.2 0 8.5 0Z"/><path d="M8.5 4.2c2.100 0 4 .8 5.4 2.200L12.300 8C11.300 7.100 10 6.500 8.5 6.500S5.700 7.100 4.700 8L3.100 6.400C4.500 5 6.400 4.200 8.500 4.200Z"/><path d="M8.5 8.400c.9 0 1.700.3 2.300.9L8.500 12 6.200 9.300c.6-.6 1.400-.9 2.300-.9Z"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".38"/><rect x="2" y="2" width="17" height="9" rx="2.300" fill="currentColor"/><path d="M25 4.300v4.400c.9-.3 1.500-1.200 1.500-2.200S25.900 4.600 25 4.300Z" fill="currentColor" opacity=".42"/></svg>
+   </span></div>
+  <div id="header" class="glass"><span class="back">‹</span><span class="ava">LT</span>
+   <div class="title"><b>Launch team</b><small>4 members</small></div>
+   <div class="now"><b></b><small></small><i><s></s></i></div></div>
+ </div>
+ <div id="composer" class="glass"><div id="dock"></div><div id="field"><input id="input" maxlength="80" placeholder="Message" autocomplete="off" aria-label="Message"></div></div>
+ <div id="plus" class="round glass" style="left:173px">＋</div>
+ <button id="send" class="round glass" style="left:507px" aria-label="Send"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="mic" d="M10 2a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3M4 9a6 6 0 0 0 12 0M10 15v3"/><path class="up" d="M10 17V4M4.500 9.500 10 4l5.500 5.500"/></svg></button>
+ <div id="hit" role="button" tabindex="0" aria-label="Voice waveform. Hold, or press Enter, to add a pin."></div>
+ <div id="morph" class="glass"><canvas></canvas><div id="readout"><b></b><span></span></div>
+  <div id="namer"><div class="row"><button>Budget</button><button>Deadline</button><button>Next steps</button></div><div class="own"><input maxlength="20" placeholder="Or type your own" autocomplete="off" aria-label="Name this moment" enterkeyhint="done"><button id="pinit" aria-label="Pin it">✓</button></div></div></div>
+ <div id="pins"></div>
+ <div id="slice" class="glass"><canvas width="1" height="1"></canvas><b></b><button aria-label="Remove quoted moment">×</button></div>
+ <button id="remove" class="glass"></button>
+ <div id="toast" class="glass" role="status"></div>
+ <div id="kbclip"><div id="kb"><svg class="globe" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="13" cy="13" r="10"/><ellipse cx="13" cy="13" rx="4.6" ry="10"/><path d="M3 13h20M5 7.500h16M5 18.500h16"/></svg><svg class="mic2" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M13 3.500a3.600 3.600 0 0 0-3.600 3.600v5.400a3.600 3.600 0 0 0 7.200 0V7.100A3.600 3.600 0 0 0 13 3.500M6.500 12a6.500 6.500 0 0 0 13 0M13 18.500v4"/></svg></div></div>
+ <div id="home"></div>
+ <div id="touch"></div>
+</div></div>
+<script src="src/voice-data.js"></script>
+<script src="src/core.js"></script>
+<script src="src/keyboard.js"></script>
+<script src="src/app.js"></script>
+</body></html>
